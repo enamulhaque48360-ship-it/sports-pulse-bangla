@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sports Pulse Bangla — বাংলা খেলার খবর</title>
+<meta name="description" content="Sports Pulse Bangla — ক্রিকেট, ফুটবল ও অন্যান্য খেলার বাংলা খবর, স্কোর ও ভিডিও।">
+<meta property="og:site_name" content="Sports Pulse Bangla">
+<meta property="og:title" content="Sports Pulse Bangla — বাংলা খেলার খবর">
+<meta property="og:description" content="ক্রিকেট, ফুটবল ও অন্যান্য খেলার বাংলা খবর।">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;800&family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f4d;--red:#d7192d;--bg:#f3f5f9;--card:#fff;--ink:#131a2a;--mute:#5b6478;--line:#dfe3ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 'Hind Siliguri','Noto Sans Bengali',sans-serif}
+h1,h2,h3{font-family:'Anek Bangla','Hind Siliguri',sans-serif;line-height:1.35;margin:0}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:auto;padding:0 14px}
+:focus-visible{outline:3px solid #f5a300;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--navy);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:10px;gap:10px}
+.logo{font:800 23px 'Anek Bangla',sans-serif;white-space:nowrap}.logo b{color:#ff4a5c}
+.adm{border:1px solid #ffffff66;border-radius:6px;padding:3px 12px;font-size:14px}
+.search{display:flex;gap:6px;padding-bottom:10px}
+.search input{flex:1;min-width:0;border:0;border-radius:8px;padding:8px 12px;background:#fff;color:#131a2a}
+.btn{border:0;border-radius:8px;background:var(--red);color:#fff;padding:8px 16px;cursor:pointer;font-weight:700;display:inline-block}
+.btn.alt{background:var(--navy)}.btn.ghost{background:#e7eaf2;color:var(--ink)}
+nav{background:#fff;border-bottom:3px solid var(--red);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;overflow-x:auto;gap:18px}
+nav a{white-space:nowrap;padding:9px 0;font-weight:700;color:var(--navy);border-bottom:3px solid transparent}
+nav a.on{color:var(--red);border-color:var(--red)}
+.brk{background:#fff;border-bottom:1px solid var(--line)}
+.brk .wrap{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
+.brk span{background:var(--red);color:#fff;border-radius:4px;padding:1px 9px;font-weight:700;font-size:13px;white-space:nowrap}
+.brk a{font-weight:700;min-width:0}
+.demo{background:#fff3cd;color:#5c4400;font-size:13px;text-align:center;padding:4px 12px}
+</style>
+<header><div class="wrap">
+ <div class="top"><a class="logo" href="#home">Sports <b>Pulse</b> Bangla</a><a class="adm" href="#admin">অ্যাডমিন</a></div>
+ <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="বাংলায় খবর খুঁজুন…" aria-label="খবর খুঁজুন"><button class="btn">খুঁজুন</button></form>
+</div></header>
+<nav><div class="wrap" id="nav"></div></nav>
+<div class="brk"><div class="wrap"><span>ব্রেকিং নিউজ</span><a id="brk" href="#home">লোড হচ্ছে…</a></div></div>
+<style>
+main{padding-top:16px;padding-bottom:30px;min-height:60vh}
+.sec{margin-top:26px}.sec:first-child{margin-top:0}
+.sh{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--line);margin-bottom:12px}
+.sh h2{font-size:21px;color:var(--navy);border-bottom:4px solid var(--red);margin-bottom:-2px;padding-bottom:3px}
+.sh a{color:var(--red);font-size:14px;font-weight:700}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card div{padding:10px 12px 12px}.card h3{font-size:18px;margin:2px 0 4px}
+.card p{margin:0 0 6px;color:var(--mute);font-size:15px}
+.meta{font-size:12.5px;color:var(--mute)}.tag{color:var(--red);font-weight:700}
+.more{color:var(--red);font-weight:700;font-size:14px}
+.hero{display:block;position:relative;border-radius:12px;overflow:hidden;color:#fff;background:var(--navy)}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover;max-height:420px}
+.hero div{padding:12px 14px}.hero h1{font-size:23px}.hero p{margin:6px 0 0;color:#d5dcf0}.hero .meta{color:#c3cbe3}
+.scores{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;padding-bottom:4px}
+.score{flex:0 0 250px;scroll-snap-align:start;background:var(--navy);color:#fff;border-radius:10px;padding:10px 14px}
+.score small{color:#ffb3ba;font-weight:700}.score p{display:flex;justify-content:space-between;margin:4px 0;font-weight:700}
+.score em{font-style:normal;font-size:13px;color:#c3cbe3}
+.play{position:relative}.play::after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--red);color:#fff;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;padding:0}
+.card .play{padding:0}
+.art{max-width:720px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.art img{width:100%}.art .in{padding:16px}.art h1{font-size:26px}.art .body{white-space:pre-line;margin:14px 0;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.panel{max-width:720px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel label{display:block;font-weight:700;margin:12px 0 4px}
+.panel input:not([type=checkbox]),.panel select,.panel textarea{width:100%;border:1px solid #bcc3d3;border-radius:8px;padding:8px 10px;background:#fff}
+.panel .chk{display:flex;gap:8px;align-items:center}
+.item{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.item span{flex:1;min-width:0;font-weight:500}.item button{padding:5px 11px;font-size:14px}
+.msg{background:#e8f0ff;border-radius:8px;padding:10px 12px;margin:10px 0}
+</style>
+<main class="wrap" id="app"><noscript>এই সাইট দেখতে JavaScript চালু করুন।</noscript></main>
+<style>
+footer{background:var(--navy);color:#c9d1e8;padding:22px 0;border-top:4px solid var(--red)}
+footer h2{color:#fff;font-size:22px}footer p{margin:6px 0}
+</style>
+<footer><div class="wrap">
+ <h2>Sports Pulse Bangla</h2>
+ <p>বাংলা ভাষার খেলাধুলার খবরের পোর্টাল। ক্রিকেট, ফুটবল ও অন্যান্য খেলার খবর, স্কোর এবং ভিডিও এক জায়গায়।</p>
+ <p>© Sports Pulse Bangla</p>
+</div></footer>
+<script src="config.js"></script>
+<script>
+const CATS={'bd-cricket':'বাংলাদেশ ক্রিকেট','int-cricket':'আন্তর্জাতিক ক্রিকেট','bd-football':'বাংলাদেশ ফুটবল','int-football':'আন্তর্জাতিক ফুটবল','other':'অন্যান্য খেলা'};
+const COL={'bd-cricket':['#0d6b4a','🏏'],'int-cricket':['#1c4fa0','🏏'],'bd-football':['#8a1c2b','⚽'],'int-football':['#3b2a7a','⚽'],'other':['#9a5a07','🏸']};
+const art=c=>{const[a,e]=COL[c]||COL.other;return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" fill="${a}"/><circle cx="320" cy="180" r="130" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="6"/><path d="M0 300L640 220V360H0Z" fill="#000" opacity=".25"/><text x="320" y="225" font-size="120" text-anchor="middle">${e}</text></svg>`)};
+
+const CFG=window.SPB_CONFIG||{};
+const URL0=String(CFG.url||'').trim().replace(/\/+$/,''),KEY=String(CFG.key||'').trim();
+function isSecret(k){if(k.startsWith('sb_secret_'))return true;try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role'}catch{return false}}
+const problem=isSecret(KEY)?'বিপদ: config.js-এ Secret key দেওয়া হয়েছে! এখনই মুছুন, Supabase থেকে key-টি বাতিল করুন এবং publishable key দিন।'
+ :(!URL0||!KEY||/YOUR/.test(URL0+KEY))?'Supabase এখনো যুক্ত হয়নি। config.js ফাইলে Project URL ও publishable key বসান।':'';
+
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IMG=URL0+'/storage/v1/object/public/news-images/';
+const safeImg=n=>String(n.image_url||'').startsWith(IMG)?n.image_url:art(n.cat);
+const bdate=d=>{const t=new Date(d);return isNaN(t)?'':t.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})};
+const okVideo=v=>/^https:\/\/((www\.|m\.|web\.)?(youtube\.com|youtu\.be|facebook\.com)|fb\.watch)\//.test(v||'');
+let news=[],scoreRows=[],ready=false,failed=false,query='',editing=null,pendingImg=null,isAdmin=false,session=null;
+try{session=JSON.parse(sessionStorage.getItem('spb'))}catch{}
+
+/* ---------- Supabase ---------- */
+function keep(s){session=s?{access:s.access_token,refresh:s.refresh_token,until:Date.now()+(s.expires_in-60)*1000}:null;
+ try{session?sessionStorage.setItem('spb',JSON.stringify(session)):sessionStorage.removeItem('spb')}catch{}}
+async function call(path,{method='GET',body,headers={},auth=true}={}){
+ if(auth&&session&&Date.now()>session.until&&!path.startsWith('/auth/')){
+  try{keep(await call('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:session.refresh},auth:false}))}catch{keep(null);isAdmin=false}}
+ const h={apikey:KEY,...headers};
+ if(auth&&session)h.Authorization='Bearer '+session.access;
+ if(body&&!(body instanceof Blob)){h['Content-Type']='application/json';body=JSON.stringify(body)}
+ const r=await fetch(URL0+path,{method,headers:h,body});
+ if(!r.ok)throw new Error(r.status);
+ const t=await r.text();return t?JSON.parse(t):null;
+}
+async function load(){
+ try{[news,scoreRows]=await Promise.all([call('/rest/v1/news?select=*&order=created_at.desc&limit=200',{auth:false}),call('/rest/v1/scores?select=*&order=created_at.desc&limit=12',{auth:false})]);
+  const id=new URLSearchParams(location.search).get('n');
+  if(/^[0-9a-f-]{36}$/.test(id||'')&&!news.some(n=>n.id===id))news.push(...await call('/rest/v1/news?select=*&id=eq.'+id,{auth:false}));
+  failed=false}catch{failed=true}
+ ready=true;
+}
+async function write(path,method,body){
+ const r=await call(path,{method,body,headers:{Prefer:'return=representation'}});
+ if(!r||!r.length)throw new Error('denied');return r[0];
+}
+const removeImage=u=>String(u||'').startsWith(IMG)?call('/storage/v1/object/news-images/'+u.slice(IMG.length),{method:'DELETE'}).catch(()=>{}):null;
+
+/* ---------- views ---------- */
+const meta=n=>`<div class="meta" style="padding:0"><span class="tag">${esc(CATS[n.cat]||'')}</span> • ${bdate(n.created_at)}</div>`;
+const card=n=>`<a class="card" href="#news-${esc(n.id)}">${n.is_video?'<div class="play">':''}<img loading="lazy" src="${esc(safeImg(n))}" alt="${esc(n.title)}">${n.is_video?'</div>':''}<div>${meta(n)}<h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p><span class="more">বিস্তারিত পড়ুন →</span></div></a>`;
+const sec=(t,list,href)=>`<section class="sec"><div class="sh"><h2>${t}</h2>${href?`<a href="${href}">সব দেখুন</a>`:''}</div>${list.length?`<div class="grid">${list.map(card).join('')}</div>`:'<p>এখনো কোনো খবর নেই।</p>'}</section>`;
+const scores=()=>`<section class="sec"><div class="sh"><h2>লাইভ স্কোর</h2></div>${scoreRows.length?`<div class="scores">${scoreRows.map(s=>`<div class="score"><small>${esc(s.label)}</small><p><span>${esc(s.team1)}</span><span>${esc(s.score1)}</span></p><p><span>${esc(s.team2)}</span><span>${esc(s.score2)}</span></p><em>${esc(s.note)}</em></div>`).join('')}</div>`:'<p>এখন কোনো স্কোর নেই।</p>'}</section>`;
+function home(){
+ const normal=news.filter(n=>!n.is_video),h=normal.find(n=>n.breaking)||normal[0],br=news.filter(n=>n.breaking&&n!==h);
+ return (h?`<a class="hero" href="#news-${esc(h.id)}"><img src="${esc(safeImg(h))}" alt="${esc(h.title)}"><div>${meta(h)}<h1>${esc(h.title)}</h1><p>${esc(h.summary)}</p></div></a>`:'')
+ +(br.length?sec('ব্রেকিং নিউজ',br.slice(0,3)):'')+scores()+sec('সর্বশেষ খবর',news.slice(0,4),'#latest')
+ +Object.entries(CATS).map(([k,v])=>sec(v,normal.filter(n=>n.cat===k).slice(0,3),'#cat-'+k)).join('')
+ +sec('ভিডিও নিউজ',news.filter(n=>n.is_video).slice(0,4),'#videos');
+}
+function article(n){
+ if(!n)return '<div class="panel">খবরটি পাওয়া যায়নি। <a class="more" href="#home">হোমে ফিরুন</a></div>';
+ const link=location.origin+location.pathname+'?n='+n.id;
+ return `<article class="art"><img src="${esc(safeImg(n))}" alt="${esc(n.title)}"><div class="in">${meta(n)}<h1>${esc(n.title)}</h1><p><b>${esc(n.summary)}</b></p><div class="body">${esc(n.body)}</div>
+ ${okVideo(n.video)?`<p><a class="btn" href="${esc(n.video)}" target="_blank" rel="noopener">▶ ভিডিও দেখুন</a></p>`:''}
+ <div class="row"><a class="btn alt" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}">Facebook-এ শেয়ার</a><button class="btn ghost" data-copy="${esc(link)}">লিংক কপি</button><a class="btn ghost" href="#home">← হোম</a></div></div></article>`;
+}
+const inp=(id,label,val='',extra='')=>`<label for="${id}">${label}</label><input id="${id}" value="${esc(val)}" ${extra}>`;
+function admin(){
+ if(!isAdmin)return `<div class="panel"><h2>অ্যাডমিন লগইন</h2><form id="lf">${inp('em','ইমেইল','','type="email" required autocomplete="username"')}${inp('pw','পাসওয়ার্ড','','type="password" required autocomplete="current-password"')}<p><button class="btn">লগইন</button></p><p id="st" role="status"></p></form></div>`;
+ const n=editing?news.find(x=>x.id===editing)||{}:{};
+ return `<div class="panel"><div class="row" style="justify-content:space-between"><h2>${editing?'খবর সম্পাদনা':'নতুন খবর প্রকাশ'}</h2><button class="btn ghost" data-logout>লগআউট</button></div>
+ <form id="nf">${inp('t','শিরোনাম',n.title,'maxlength="200" required')}
+ <label for="c">বিভাগ</label><select id="c">${Object.entries(CATS).map(([k,v])=>`<option value="${k}"${n.cat===k?' selected':''}>${v}</option>`).join('')}</select>
+ <label for="sm">সংক্ষিপ্ত বিবরণ</label><textarea id="sm" rows="2" maxlength="400" required>${esc(n.summary)}</textarea>
+ <label for="bd">বিস্তারিত প্রতিবেদন</label><textarea id="bd" rows="8" maxlength="20000" required>${esc(n.body)}</textarea>
+ <label for="im">ছবি</label><input id="im" type="file" accept="image/*">
+ <img id="pv" alt="ছবির প্রিভিউ" src="${esc(safeImg({cat:n.cat||'other',image_url:n.image_url}))}" style="max-height:150px;margin-top:8px;border-radius:8px">
+ <label class="chk"><input type="checkbox" id="br"${n.breaking?' checked':''}> ব্রেকিং নিউজ</label>
+ <label class="chk"><input type="checkbox" id="iv"${n.is_video?' checked':''}> ভিডিও নিউজ</label>
+ ${inp('vl','ভিডিও লিংক (YouTube/Facebook)',n.video,'type="url"')}
+ <div class="row" style="margin-top:14px"><button class="btn">${editing?'পরিবর্তন সংরক্ষণ':'প্রকাশ করুন'}</button>${editing?'<button type="button" class="btn ghost" data-cancel>বাতিল</button>':''}</div>
+ <p id="st" role="status"></p></form>
+ <h2 style="margin-top:20px">সব খবর</h2>${news.map(x=>`<div class="item"><span>${esc(x.title)}</span><button class="btn alt" data-edit="${esc(x.id)}">Edit</button><button class="btn" data-del="${esc(x.id)}">Delete</button></div>`).join('')||'<p>এখনো কোনো খবর নেই।</p>'}
+ <h2 style="margin-top:20px">লাইভ স্কোর যোগ করুন</h2>
+ <form id="sc">${inp('s0','খেলা/টুর্নামেন্ট','','maxlength="60"')}${inp('s1','দল ১','','required maxlength="40"')}${inp('s2','দল ১-এর স্কোর','','maxlength="20"')}${inp('s3','দল ২','','required maxlength="40"')}${inp('s4','দল ২-এর স্কোর','','maxlength="20"')}${inp('s5','অবস্থা (যেমন: ৬৭ মিনিট)','','maxlength="60"')}<p><button class="btn">স্কোর যোগ</button></p></form>
+ ${scoreRows.map(s=>`<div class="item"><span>${esc(s.team1)} ${esc(s.score1)} – ${esc(s.score2)} ${esc(s.team2)}</span><button class="btn" data-sdel="${esc(s.id)}">Delete</button></div>`).join('')}</div>`;
+}
+const NAV=[['home','হোম'],['latest','সর্বশেষ'],...Object.entries(CATS).map(([k,v])=>['cat-'+k,v]),['scores','লাইভ স্কোর'],['videos','ভিডিও']];
+const norm=s=>String(s||'').normalize('NFC').replace(/[‌‍]/g,'').toLowerCase();
+function route(){const id=new URLSearchParams(location.search).get('n');return location.hash.slice(1)||(id?'news-'+id:'home')}
+function render(){
+ const h=route();
+ $('#nav').innerHTML=NAV.map(([k,v])=>`<a href="#${k}"${k===h?' class="on" aria-current="page"':''}>${v}</a>`).join('');
+ const b=news.find(n=>n.breaking);$('#brk').textContent=b?b.title:ready?'এখন কোনো ব্রেকিং নিউজ নেই':'লোড হচ্ছে…';$('#brk').href=b?'#news-'+b.id:'#home';
+ if(problem){app.innerHTML=`<div class="panel msg">${problem}</div>`;return}
+ if(!ready){app.innerHTML='<p>লোড হচ্ছে…</p>';return}
+ let out,n=h.startsWith('news-')?news.find(x=>x.id===h.slice(5)):null;
+ if(h==='admin')out=admin();
+ else if(failed)out='<div class="panel">খবর লোড করা যায়নি। ইন্টারনেট দেখে পেজটি আবার খুলুন।</div>';
+ else if(h.startsWith('news-'))out=article(n);
+ else if(h.startsWith('cat-')&&CATS[h.slice(4)])out=sec(CATS[h.slice(4)],news.filter(x=>x.cat===h.slice(4)));
+ else if(h==='latest')out=sec('সর্বশেষ খবর',news);
+ else if(h==='videos')out=sec('ভিডিও নিউজ',news.filter(x=>x.is_video));
+ else if(h==='scores')out=scores();
+ else if(h==='search'){const w=norm(query).split(/\s+/).filter(Boolean);const r=w.length?news.filter(x=>{const t=norm([x.title,x.summary,x.body,CATS[x.cat]].join(' '));return w.every(q=>t.includes(q))}):[];out=sec(`“${esc(query)}” — ${r.length.toLocaleString('bn-BD')}টি ফলাফল`,r)}
+ else out=home();
+ app.innerHTML=out;
+ document.title=n?n.title+' | Sports Pulse Bangla':'Sports Pulse Bangla — বাংলা খেলার খবর';
+}
+addEventListener('hashchange',()=>{if(location.hash!=='#admin'){editing=null;pendingImg=null}render();scrollTo(0,0)});
+$('#sf').addEventListener('submit',e=>{e.preventDefault();query=$('#q').value.trim();if(location.hash==='#search')render();else location.hash='search'});
+const say=t=>{const s=$('#st');if(s)s.textContent=t};
+
+app.addEventListener('change',async e=>{
+ if(e.target.id!=='im'||!e.target.files[0])return;
+ pendingImg=null;
+ try{const bmp=await createImageBitmap(e.target.files[0]);let w=1200,blob;
+  do{const c=document.createElement('canvas'),k=Math.min(1,w/bmp.width);c.width=bmp.width*k;c.height=bmp.height*k;c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.78));w*=.8}while(blob.size>900000);
+  pendingImg=blob;$('#pv').src=URL.createObjectURL(blob);say('ছবি প্রস্তুত।')}catch{e.target.value='';say('ছবিটি পড়া যায়নি। JPG বা PNG ছবি দিন।')}
+});
+app.addEventListener('submit',async e=>{
+ e.preventDefault();const id=e.target.id,btn=e.target.querySelector('button:not([type=button])');if(btn.disabled)return;btn.disabled=true;
+ try{
+  if(id==='lf'){
+   say('যাচাই হচ্ছে…');
+   try{keep(await call('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('#em').value.trim(),password:$('#pw').value},auth:false}))}catch{say('ইমেইল বা পাসওয়ার্ড ঠিক নয়।');return}
+   isAdmin=await call('/rest/v1/rpc/is_admin',{method:'POST',body:{}})===true;
+   if(!isAdmin){keep(null);say('এই অ্যাকাউন্টের অ্যাডমিন অনুমতি নেই।');return}
+   render();
+  }else if(id==='nf'){
+   const old=editing?news.find(x=>x.id===editing):null,video=$('#vl').value.trim();
+   const row={title:$('#t').value.trim(),cat:$('#c').value,summary:$('#sm').value.trim(),body:$('#bd').value.trim(),breaking:$('#br').checked,is_video:$('#iv').checked||!!video,video};
+   if(!row.title||!row.summary||!row.body){say('শিরোনাম, বিবরণ ও প্রতিবেদন লিখুন।');return}
+   if(video&&!okVideo(video)){say('শুধু https:// দিয়ে শুরু হওয়া YouTube বা Facebook লিংক দিন।');return}
+   say('সংরক্ষণ হচ্ছে…');
+   let uploaded='';
+   try{
+    if(pendingImg){const name=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+     await call('/storage/v1/object/news-images/'+name,{method:'POST',body:pendingImg,headers:{'Content-Type':'image/jpeg'}});uploaded=row.image_url=IMG+name}
+    const saved=old?await write('/rest/v1/news?id=eq.'+old.id,'PATCH',row):await write('/rest/v1/news','POST',row);
+    if(uploaded&&old)await removeImage(old.image_url);
+    news=old?news.map(x=>x.id===old.id?saved:x):[saved,...news];
+    editing=null;pendingImg=null;render();say('✅ প্রকাশিত হয়েছে।');
+   }catch{await removeImage(uploaded);say('সংরক্ষণ হয়নি। ইন্টারনেট দেখুন, দরকার হলে লগআউট করে আবার লগইন করুন।')}
+  }else if(id==='sc'){
+   const v=i=>$('#s'+i).value.trim();
+   try{scoreRows.unshift(await write('/rest/v1/scores','POST',{label:v(0),team1:v(1),score1:v(2),team2:v(3),score2:v(4),note:v(5)}));render()}catch{btn.textContent='যোগ হয়নি, আবার চাপুন'}
+  }
+ }catch{say('সমস্যা হয়েছে। আবার চেষ্টা করুন।')}finally{btn.disabled=false}
+});
+app.addEventListener('click',async e=>{
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.copy){try{await navigator.clipboard.writeText(d.copy);t.textContent='কপি হয়েছে ✓'}catch{t.textContent=d.copy}}
+ else if(d.edit){editing=d.edit;pendingImg=null;render();scrollTo(0,0)}
+ else if('cancel'in d){editing=null;pendingImg=null;render()}
+ else if('logout'in d){try{await call('/auth/v1/logout',{method:'POST'})}catch{}keep(null);isAdmin=false;editing=null;render()}
+ else if(d.del||d.sdel){
+  if(!d.sure){d.sure=1;t.textContent='নিশ্চিত?';return}
+  try{
+   if(d.del){const gone=await write('/rest/v1/news?id=eq.'+d.del,'DELETE');await removeImage(gone.image_url);news=news.filter(x=>x.id!==d.del);if(editing===d.del)editing=null}
+   else{await write('/rest/v1/scores?id=eq.'+d.sdel,'DELETE');scoreRows=scoreRows.filter(x=>x.id!==d.sdel)}
+   render();
+  }catch{t.textContent='ব্যর্থ'}
+ }
+});
+render();
+if(!problem)(async()=>{
+ await load();
+ if(session)try{isAdmin=await call('/rest/v1/rpc/is_admin',{method:'POST',body:{}})===true}catch{keep(null)}
+ render();
+})();
+</script>
+</body>
+</html>
